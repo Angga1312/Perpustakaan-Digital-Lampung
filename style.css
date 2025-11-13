@@ -1,0 +1,182 @@
+/* Umum */
+body {
+  font-family: "Times New Roman", serif;
+  margin: 0;
+  background-color: #f5f5f5;
+}
+
+/* Header */
+header {
+  background-image: url("Perpus.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+}
+
+.header-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 40px 0;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+header p {
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+/* Navigasi */
+nav {
+  background-color: #008b8b;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 10px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Kontainer */
+.container {
+  display: flex;
+  margin: 20px;
+  gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 1;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar h2,
+.sidebar h3 {
+  color: black;
+  border-bottom: 2px solid #141f1f;
+  padding-bottom: 5px;
+}
+
+.side-logo {
+  display: block;
+  margin: 15px auto;
+  width: 150px;
+}
+
+.kategori {
+  list-style: none;
+  padding: 0;
+}
+
+.kategori li {
+  margin: 8px 0;
+}
+
+.kategori a {
+  color: black;
+  text-decoration: none;
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: #e6f2f2;
+}
+
+.kategori a:hover {
+  background-color: green;
+  color: white;
+}
+
+/* Konten Utama */
+.main-content {
+  flex: 3;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.genre-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.genre-card {
+  flex: 1 1 calc(33% - 30px);
+  background-color: #f8f8f8; /* 🎯 Warna latar kartu genre */
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  text-decoration: none;
+  color: black; /* 🎯 Warna teks */
+  font-size: 18px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+.tabel-buku {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 16px;
+  text-align: left;
+}
+
+.tabel-buku th,
+.tabel-buku td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+.tabel-buku th {
+  background-color: brown;
+  color: white;
+}
+
+.tabel-buku tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.tabel-buku tr:hover {
+  background-color: #ddd;
+}
+
+.tabel-buku a {
+  color: blue;
+  text-decoration: underline;
+}
+
+.artikel-img {
+  width: 100%;
+  height: auto;
+  margin: 10px 0 20px 0;
+}
+
+/* Footer */
+footer {
+  background-color: #004d4d;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}

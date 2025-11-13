@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Anggota - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        color: #f8fafc;
+        display: flex;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ==== SIDEBAR ==== */
+      nav {
+        width: 250px;
+        background: rgba(30, 58, 138, 0.8);
+        backdrop-filter: blur(12px);
+        color: white;
+        padding: 30px 20px;
+        position: fixed;
+        height: 100vh;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      }
+      nav h2 {
+        font-size: 22px;
+        text-align: center;
+        margin-bottom: 30px;
+        color: #e0e7ff;
+      }
+      nav ul {
+        list-style: none;
+        padding: 0;
+      }
+      nav li {
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      nav li:hover,
+      nav li.active {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(5px);
+        color: #bfdbfe;
+      }
+      .logout {
+        margin-top: 30px;
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #f43f5e, #ef4444);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .logout:hover {
+        background: linear-gradient(90deg, #dc2626, #b91c1c);
+      }
+
+      /* ==== MAIN ==== */
+      main {
+        margin-left: 270px;
+        padding: 30px;
+        width: 100%;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+      header h1 {
+        font-size: 24px;
+        color: #e0e7ff;
+      }
+
+      /* ==== SECTIONS ==== */
+      section {
+        display: none;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 0.5s ease forwards;
+      }
+      section.active {
+        display: block;
+      }
+      section h2 {
+        color: #93c5fd;
+        border-left: 4px solid #3b82f6;
+        padding-left: 10px;
+        margin-bottom: 15px;
+      }
+
+      /* ==== PROFILE ==== */
+      .profile-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+        margin-bottom: 25px;
+      }
+      .profile-card img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 3px solid #3b82f6;
+        object-fit: cover;
+      }
+      .profile-info h3 {
+        margin: 0;
+        color: #e0e7ff;
+        font-size: 20px;
+      }
+      .profile-info p {
+        color: #cbd5e1;
+        margin: 3px 0;
+      }
+
+      /* ==== TABLE ==== */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      th {
+        color: #bfdbfe;
+        text-transform: uppercase;
+        font-size: 13px;
+      }
+      tr:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h2><i class="fa-solid fa-book-open-reader"></i> Library</h2>
+      <ul>
+        <li class="menu-item active" data-target="profil"><i class="fa-solid fa-user"></i> Profil</li>
+        <li class="menu-item" data-target="user"><i class="fa-solid fa-users"></i> Data User</li>
+        <li class="menu-item" data-target="buku"><i class="fa-solid fa-book"></i> Data Buku</li>
+        <li class="menu-item" data-target="pinjam"><i class="fa-solid fa-hand-holding"></i> Peminjaman</li>
+      </ul>
+      <button class="logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </nav>
+
+    <main>
+      <header>
+        <h1>📘 Dashboard Anggota</h1>
+        <p id="date"></p>
+      </header>
+
+      <section id="profil" class="active">
+        <h2><i class="fa-solid fa-user"></i> Profil Anggota</h2>
+        <div class="profile-card">
+          <img src="angga.jpg" alt="Foto Profil" />
+          <div class="profile-info">
+            <h3 id="namaProfil">Angga Nadi Pratama</h3>
+            <p>📚 Anggota Aktif Perpustakaan</p>
+            <p>📅 Login Terakhir: <span id="waktuLogin">11/6/2025, 12:09:32 PM</span></p>
+          </div>
+        </div>
+
+        <h2><i class="fa-solid fa-users"></i> Data User</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Role</th>
+              <th>Waktu Login</th>
+            </tr>
+          </thead>
+          <tbody id="userDataProfil"></tbody>
+        </table>
+
+        <h2><i class="fa-solid fa-book"></i> Data Buku</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Judul Buku</th>
+              <th>Penulis</th>
+              <th>Tahun</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Laskar Pelangi</td>
+              <td>Andrea Hirata</td>
+              <td>2005</td>
+            </tr>
+            <tr>
+              <td>Bumi Manusia</td>
+              <td>Pramoedya Ananta Toer</td>
+              <td>1980</td>
+            </tr>
+            <tr>
+              <td>Negeri 5 Menara</td>
+              <td>Ahmad Fuadi</td>
+              <td>2009</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2><i class="fa-solid fa-hand-holding"></i> Data Peminjaman</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Anggota</th>
+              <th>Judul Buku</th>
+              <th>Tanggal Pinjam</th>
+              <th>Tanggal Kembali</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rafi</td>
+              <td>Bumi Manusia</td>
+              <td>01-11-2025</td>
+              <td>08-11-2025</td>
+            </tr>
+            <tr>
+              <td>Yusra</td>
+              <td>Laskar Pelangi</td>
+              <td>03-11-2025</td>
+              <td>10-11-2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="user">
+        <h2><i class="fa-solid fa-users"></i> Data User</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Role</th>
+              <th>Waktu Login</th>
+            </tr>
+          </thead>
+          <tbody id="userData"></tbody>
+        </table>
+      </section>
+
+      <section id="buku">
+        <h2><i class="fa-solid fa-book"></i> Data Buku</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Judul Buku</th>
+              <th>Penulis</th>
+              <th>Tahun</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Laskar Pelangi</td>
+              <td>Andrea Hirata</td>
+              <td>2005</td>
+            </tr>
+            <tr>
+              <td>Bumi Manusia</td>
+              <td>Pramoedya Ananta Toer</td>
+              <td>1980</td>
+            </tr>
+            <tr>
+              <td>Negeri 5 Menara</td>
+              <td>Ahmad Fuadi</td>
+              <td>2009</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="pinjam">
+        <h2><i class="fa-solid fa-hand-holding"></i> Data Peminjaman</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Anggota</th>
+              <th>Judul Buku</th>
+              <th>Tanggal Pinjam</th>
+              <th>Tanggal Kembali</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rafi</td>
+              <td>Bumi Manusia</td>
+              <td>01-11-2025</td>
+              <td>08-11-2025</td>
+            </tr>
+            <tr>
+              <td>Yusra</td>
+              <td>Laskar Pelangi</td>
+              <td>03-11-2025</td>
+              <td>10-11-2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      const userData = JSON.parse(localStorage.getItem("loggedUser"));
+      if (userData) {
+        document.getElementById("userData").innerHTML = `
+        <tr><td>${userData.name}</td><td>${userData.role}</td><td>${userData.waktu}</td></tr>`;
+        document.getElementById("userDataProfil").innerHTML = `
+        <tr><td>${userData.name}</td><td>${userData.role}</td><td>${userData.waktu}</td></tr>`;
+        document.getElementById("namaProfil").textContent = userData.name;
+        document.getElementById("waktuLogin").textContent = userData.waktu;
+      }
+
+      // Navigasi antar menu
+      const menuItems = document.querySelectorAll(".menu-item");
+      const sections = document.querySelectorAll("section");
+      menuItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          menuItems.forEach((i) => i.classList.remove("active"));
+          item.classList.add("active");
+          sections.forEach((sec) => sec.classList.remove("active"));
+          const target = document.getElementById(item.dataset.target);
+          target.classList.add("active");
+        });
+      });
+
+      // Logout
+      function logout() {
+        localStorage.removeItem("loggedUser");
+        window.location.href = "login.html";
+      }
+
+      // Waktu realtime
+      document.getElementById("date").textContent = new Date().toLocaleString("id-ID", {
+        dateStyle: "full",
+        timeStyle: "short",
+      });
+    </script>
+  </body>
+</html>
